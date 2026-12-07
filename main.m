@@ -42,28 +42,9 @@ clearvars
 
 %Cost matrices
 % State order: [px; py; pz; vx; vy; vz; phi; theta; psi; p; q; r]
-% Q = 0.01*diag([
-%     50,  50,  80, ...   % Position weights [px, py, pz]
-%     5,   5,   8,  ...   % Velocity weights [vx, vy, vz]
-%     20,  20,  10,  ...  % Attitude weights [phi, theta, psi] - roll/pitch higher than yaw
-%     100, 100,  100  ]);   % Angular rate weights [p, q, r]
-
-% Q = 0.1*diag([
-%     100,  100,  400, ...   % Position weights [px, py, pz]
-%     4,  4,  25,  ...   % Velocity weights [vx, vy, vz]
-%     200,  200,  100,  ...  % Attitude weights [phi, theta, psi] - roll/pitch higher than yaw
-%     4, 4,  4  ]);   % Angular rate weights [p, q, r]
-
 Q = 0.1*eye(12);
-Q(3,3) = 0.4;
 Q(7,7) = 10; Q(8,8) = 10; Q(9,9) = 10;
 Q(10,10) = 1; Q(11,11) = 1; Q(12,12) = 1;
-
-% R = 10*diag([
-%     0.2, ...    % Thrust
-%     1,  ...   % Roll moment Mx
-%     1,  ...   % Pitch moment My
-%     1  ]);   % Yaw moment Mz
 
 R = 10*eye(4);
 R(1,1) = 2;
@@ -84,7 +65,7 @@ load('./precomputedData/LQRGainsAndCostMatrices.mat');
 %     matrix_condition_number(P(:,:,k))
 % end
 
-%% Additionally, do Monte-Carlo rollouts to check whether the TVLQR is stabilizing
+%% Optionally, do Monte-Carlo rollouts to check whether the TVLQR is stabilizing
 
 % close all; clearvars;
 % 
